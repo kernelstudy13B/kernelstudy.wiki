@@ -113,13 +113,9 @@ rq->max_idle_balance_cost = max((u64)sysctl_sched_migration_cost, max_cost);
 <http://nthur.lib.nthu.edu.tw/bitstream/987654321/6898/13/432012.pdf>
 <https://oska874.gitbooks.io/process-scheduling-in-linux/content/chapter10.html>
 
-* Idle Balancing
+* Idle Balancin : Idle balancing is invoked as soon as a CPU goes idle. Therefore, it is called by schedule() for the CPU executing the current scheduling thread if its runqueue becomes empty (see Scheduler Sekeleton).
 
-Idle balancing is invoked as soon as a CPU goes idle. Therefore, it is called by schedule() for the CPU executing the current scheduling thread if its runqueue becomes empty (see Scheduler Sekeleton).
-
-* Active Balancing
-
-Active balancing is performed regularly on each CPU. During active balancing, the kernel walks up the domain hierarchy, starting at the current CPU's domain, and checks each scheduling domain to see if it is due to be balanced, and initiates a balancing operation if so.
+* Active Balancing : Active balancing is performed regularly on each CPU. During active balancing, the kernel walks up the domain hierarchy, starting at the current CPU's domain, and checks each scheduling domain to see if it is due to be balanced, and initiates a balancing operation if so.
 
 
 * nohz.next_balance 변수가 갱신되는데 read 되는 곳이 없음... 언제 이용하는지????
